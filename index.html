@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ລະບົບຈັດການວຽກງານໃຫ້ລະອຽດ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+:root{
+  --cream:#faf7f2;
+  --warm:#f5efe6;
+  --paper:#ede8df;
+  --ink:#2d2620;
+  --ink2:#6b5d52;
+  --ink3:#a89585;
+  --rust:#c0622a;
+  --rust2:#e07a4a;
+  --sage:#5a7a5a;
+  --sage2:#7a9e7a;
+  --sky:#3d6e8f;
+  --gold:#c9933d;
+  --rose:#b85c6e;
+  --border:#d8cfc5;
+  --shadow:rgba(45,38,32,0.12);
+  --shadow2:rgba(45,38,32,0.2);
+  --red:#c0392b;
+  --green:#27ae60;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Noto Sans Lao',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(192,98,42,0.05) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(90,122,90,0.05) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(61,110,143,0.03) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:repeating-linear-gradient(to bottom,transparent,transparent 31px,rgba(192,98,42,0.05) 31px,rgba(192,98,42,0.05) 32px);
+  pointer-events:none;z-index:0;
+}
+
+/* ======== LOGIN SCREEN ======== */
+#login-screen{
+  position:fixed;inset:0;z-index:9000;
+  background:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+#login-screen::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 20% 80%,rgba(192,98,42,0.2) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(90,122,90,0.15) 0%,transparent 50%);
+}
+.login-box{
+  position:relative;z-index:1;
+  background:var(--cream);
+  border-radius:24px;
+  padding:40px 36px;
+  width:100%;max-width:400px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.4);
+  animation:loginIn .5s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:none}}
+.login-brand{text-align:center;margin-bottom:28px;}
+.login-logo{font-size:40px;margin-bottom:10px;}
+.login-brand h1{
+  font-family:'Playfair Display',serif;
+  font-size:20px;font-weight:700;
+  color:var(--ink);line-height:1.3;
+}
+.login-brand p{font-size:12px;color:var(--ink3);margin-top:4px;}
+.login-brand small{font-size:11px;color:var(--rust);display:block;margin-top:2px;font-style:italic;}
+
+.login-field{margin-bottom:16px;}
+.login-field label{
+  display:block;font-size:12px;font-weight:600;
+  color:var(--ink2);font-family:'DM Mono',monospace;
+  text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px;
+}
+.login-field input{
+  width:100%;border:1.5px solid var(--border);border-radius:12px;
+  padding:12px 16px;font-family:'Noto Sans Lao',sans-serif;
+  font-size:15px;color:var(--ink);background:white;outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.login-field input:focus{border-color:var(--rust);box-shadow:0 0 0 3px rgba(192,98,42,0.1);}
+
+.pw-wrap{position:relative;}
+.pw-wrap input{padding-right:44px;}
+.pw-toggle{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;border:none;cursor:pointer;font-size:16px;color:var(--ink3);
+  padding:4px;transition:color .15s;
+}
+.pw-toggle:hover{color:var(--rust);}
+
+.login-err{
+  background:#fdf2f2;border:1px solid #f5c6c6;border-radius:8px;
+  padding:10px 14px;font-size:13px;color:var(--red);
+  margin-bottom:14px;display:none;
+}
+.login-err.show{display:block;}
+
+.login-btn{
+  width:100%;background:var(--ink);color:white;border:none;border-radius:12px;
+  padding:14px;font-family:'Noto Sans Lao',sans-serif;font-size:15px;font-weight:600;
+  cursor:pointer;transition:all .2s;margin-top:4px;
+  position:relative;overflow:hidden;
+}
+.login-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--rust),var(--rust2));
+  opacity:0;transition:opacity .2s;
+}
+.login-btn:hover::before{opacity:1;}
+.login-btn span{position:relative;z-index:1;}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px var(--shadow2);}
+.login-btn:active{transform:translateY(0);}
+
+.login-footer{text-align:center;margin-top:16px;font-size:12px;color:var(--ink3);}
+
+/* CHANGE PASSWORD PANEL inside login */
+.chpw-link{
+  color:var(--rust);cursor:pointer;text-decoration:underline;font-size:12px;
+}
+#chpw-panel{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--border);}
+#chpw-panel.show{display:block;}
+
+/* ======== SITE BRAND BAR ======== */
+.site-bar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,247,242,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1.5px solid var(--border);
+  padding:0 20px;
+}
+.site-bar-inner{
+  max-width:1000px;margin:0 auto;
+  height:54px;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+}
+.site-brand{
+  display:flex;flex-direction:column;line-height:1.2;
+}
+.site-name{
+  font-family:'Playfair Display',serif;
+  font-size:15px;font-weight:700;color:var(--ink);
+}
+.site-author{font-size:11px;color:var(--rust);font-style:italic;}
+
+.site-bar-right{display:flex;align-items:center;gap:10px;}
+
+.notif-bell{
+  position:relative;width:36px;height:36px;
+  border-radius:10px;border:1.5px solid var(--border);
+  background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all .2s;
+}
+.notif-bell:hover{border-color:var(--rust);background:var(--warm);}
+.notif-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--rust);color:white;font-size:9px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--cream);
+}
+.notif-badge.hidden{display:none;}
+
+.user-pill{
+  display:flex;align-items:center;gap:8px;
+  background:white;border:1.5px solid var(--border);border-radius:20px;
+  padding:5px 12px 5px 6px;cursor:pointer;transition:all .2s;
+}
+.user-pill:hover{border-color:var(--ink2);}
+.user-avatar{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:white;flex-shrink:0;
+}
+.user-name{font-size:13px;font-weight:600;color:var(--ink);}
+
+/* Notification Dropdown */
+.notif-drop{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:white;border:1.5px solid var(--border);border-radius:16px;
+  width:320px;box-shadow:0 10px 40px var(--shadow2);
+  z-index:200;overflow:hidden;
+  animation:dropIn .2s ease;
+  display:none;
+}
+.notif-drop.open{display:block;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.notif-drop-hdr{
+  padding:14px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.notif-drop-hdr h4{font-family:'Playfair Display',serif;font-size:15px;}
+.notif-clear{font-size:11px;color:var(--rust);background:none;border:none;cursor:pointer;font-family:'Noto Sans Lao',sans-serif;}
+.notif-list{max-height:300px;overflow-y:auto;}
+.notif-item{
+  padding:12px 16px;border-bottom:1px solid var(--border);
+  display:flex;gap:10px;align-items:flex-start;
+  transition:background .15s;cursor:default;
+}
+.notif-item:hover{background:var(--warm);}
+.notif-item.unread{background:#fdf8f5;}
+.notif-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+.notif-content{flex:1;}
+.notif-msg{font-size:13px;line-height:1.4;color:var(--ink);}
+.notif-time{font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace;margin-top:3px;}
+.notif-empty{padding:24px;text-align:center;color:var(--ink3);font-size:13px;}
+
+/* User Dropdown */
+.user-drop{
+  position:absolute;top:calc(100% + 8px);right:0;
+  background:white;border:1.5px solid var(--border);border-radius:16px;
+  width:240px;box-shadow:0 10px 40px var(--shadow2);
+  z-index:200;overflow:hidden;
+  animation:dropIn .2s ease;
+  display:none;
+}
+.user-drop.open{display:block;}
+.user-drop-hdr{
+  padding:16px;border-bottom:1px solid var(--border);text-align:center;
+}
+.user-drop-avatar{
+  width:48px;height:48px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rust),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:700;color:white;margin:0 auto 8px;
+}
+.user-drop-name{font-weight:700;font-size:15px;}
+.user-drop-role{font-size:12px;color:var(--ink3);margin-top:2px;}
+.drop-btn{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  width:100%;border:none;background:none;cursor:pointer;
+  font-family:'Noto Sans Lao',sans-serif;font-size:14px;color:var(--ink2);
+  transition:all .15s;text-align:left;
+}
+.drop-btn:hover{background:var(--warm);color:var(--ink);}
+.drop-btn.danger:hover{background:#fdf2f2;color:var(--red);}
+.drop-divider{height:1px;background:var(--border);margin:4px 0;}
+
+/* ======== MAIN APP ======== */
+.app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:24px 20px 100px;}
+
+/* ======== HEADER ======== */
+.header{
+  padding:20px 0 20px;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  border-bottom:2px solid var(--ink);margin-bottom:24px;position:relative;
+}
+.header::after{content:'';position:absolute;bottom:-5px;left:0;right:0;height:1px;background:var(--border);}
+.header-date{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px;}
+.header-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;line-height:1;color:var(--ink);display:flex;align-items:baseline;gap:8px;}
+.header-title span{font-style:italic;font-weight:400;font-size:22px;color:var(--rust);}
+.header-quote{font-size:12px;color:var(--ink3);margin-top:5px;font-style:italic;}
+.header-stats-row{display:flex;gap:16px;justify-content:flex-end;}
+.hstat{text-align:center;}
+.hstat-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;line-height:1;display:block;}
+.hstat-lbl{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:1px;}
+
+/* DAY PROGRESS */
+.day-progress{
+  background:white;border:1.5px solid var(--border);border-radius:14px;
+  padding:14px 18px;margin-bottom:22px;display:flex;align-items:center;gap:16px;
+}
+.day-prog-track{flex:1;height:10px;background:var(--paper);border-radius:10px;overflow:hidden;}
+.day-prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--sage),var(--sage2));transition:width .6s ease;}
+.day-prog-pct{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--sage);min-width:46px;text-align:right;}
+
+/* ======== TABS ======== */
+.view-tabs{display:flex;gap:4px;margin-bottom:20px;background:var(--paper);padding:5px;border-radius:12px;width:fit-content;overflow-x:auto;max-width:100%;}
+.v-tab{padding:7px 14px;border-radius:9px;border:none;background:transparent;font-family:'Noto Sans Lao',sans-serif;font-size:13px;color:var(--ink2);cursor:pointer;transition:all .2s;white-space:nowrap;flex-shrink:0;}
+.v-tab.active{background:white;color:var(--ink);box-shadow:0 2px 8px var(--shadow);font-weight:600;}
+
+/* ======== INPUT AREA ======== */
+.input-area{
+  background:white;border:1.5px solid var(--border);border-radius:16px;
+  padding:20px;margin-bottom:24px;box-shadow:0 2px 12px var(--shadow);position:relative;
+}
+.input-area::before{content:'✦';position:absolute;left:-13px;top:18px;color:var(--rust);font-size:16px;}
+.input-top{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start;}
+.task-input{flex:1;border:none;outline:none;font-family:'Noto Sans Lao',sans-serif;font-size:15px;color:var(--ink);background:transparent;resize:none;line-height:1.5;}
+.task-input::placeholder{color:var(--ink3);}
+.add-btn{background:var(--ink);color:white;border:none;border-radius:10px;padding:10px 18px;font-family:'Noto Sans Lao',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;white-space:nowrap;align-self:flex-start;}
+.add-btn:hover{background:var(--rust);transform:translateY(-1px);}
+
+/* Detail input row */
+.input-detail{
+  background:var(--warm);border-radius:10px;padding:12px;margin-bottom:12px;
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.detail-field{display:flex;flex-direction:column;gap:4px;}
+.detail-field label{font-size:11px;font-weight:600;color:var(--ink3);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.6px;}
+.detail-field input,.detail-field select,.detail-field textarea{
+  border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;
+  font-family:'Noto Sans Lao',sans-serif;font-size:13px;color:var(--ink);
+  background:white;outline:none;transition:border-color .15s;
+}
+.detail-field textarea{resize:vertical;min-height:60px;grid-column:1/-1;}
+.detail-field input:focus,.detail-field select:focus,.detail-field textarea:focus{border-color:var(--rust);}
+.detail-full{grid-column:1/-1;}
+
+.input-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.meta-label{font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace;}
+.tag-btn{padding:4px 11px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-family:'Noto Sans Lao',sans-serif;font-size:12px;cursor:pointer;transition:all .15s;color:var(--ink2);}
+.tag-btn.sel{border-color:currentColor;background:currentColor;color:white;opacity:.9;}
+.cat-work{color:#3d6e8f;}.cat-home{color:#5a7a5a;}.cat-health{color:#c0622a;}.cat-learn{color:#c9933d;}.cat-social{color:#b85c6e;}.cat-money{color:#6b5d52;}
+.prio-row{display:flex;gap:6px;align-items:center;}
+.prio-btn{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--border);background:transparent;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.prio-btn.sel{border-color:transparent;background:var(--ink);}
+.due-input{border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink2);background:white;outline:none;cursor:pointer;}
+.due-input:focus{border-color:var(--rust);}
+.time-input{border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ink2);background:white;outline:none;cursor:pointer;}
+.time-input:focus{border-color:var(--rust);}
+
+/* toggle detail */
+.toggle-detail-btn{
+  font-size:12px;color:var(--ink3);background:none;border:none;cursor:pointer;
+  font-family:'Noto Sans Lao',sans-serif;transition:color .15s;
+  display:flex;align-items:center;gap:4px;padding:0;
+}
+.toggle-detail-btn:hover{color:var(--rust);}
+
+/* ======== FILTER ======== */
+.filter-bar{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+.filter-chip{padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);background:white;font-family:'Noto Sans Lao',sans-serif;font-size:12px;color:var(--ink2);cursor:pointer;transition:all .15s;}
+.filter-chip.active{background:var(--ink);color:white;border-color:var(--ink);}
+.search-mini{display:flex;align-items:center;gap:6px;background:white;border:1.5px solid var(--border);border-radius:20px;padding:5px 13px;margin-left:auto;}
+.search-mini input{border:none;outline:none;font-family:'Noto Sans Lao',sans-serif;font-size:12px;color:var(--ink);background:transparent;width:130px;}
+.search-mini input::placeholder{color:var(--ink3);}
+
+/* ======== SECTIONS ======== */
+.section{margin-bottom:28px;}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.section-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;}
+.section-count{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);background:var(--paper);padding:2px 9px;border-radius:20px;}
+.section-actions{display:flex;gap:6px;}
+.sec-btn{font-size:12px;color:var(--ink3);background:none;border:none;cursor:pointer;padding:3px 7px;border-radius:5px;font-family:'Noto Sans Lao',sans-serif;transition:all .15s;}
+.sec-btn:hover{color:var(--rust);background:var(--warm);}
+
+/* ======== TASK CARDS ======== */
+.task-list{display:flex;flex-direction:column;gap:8px;}
+.task-card{
+  background:white;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;
+  display:flex;gap:12px;align-items:flex-start;transition:all .2s;cursor:default;
+  position:relative;overflow:hidden;animation:slideIn .3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.task-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--card-cat,var(--border));border-radius:14px 0 0 14px;}
+.task-card:hover{border-color:var(--ink3);box-shadow:0 4px 16px var(--shadow);transform:translateY(-1px);}
+.task-card.done-card{opacity:.5;}
+.task-card.done-card .task-title{text-decoration:line-through;color:var(--ink3);}
+
+.check-box{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;background:white;}
+.check-box:hover{border-color:var(--rust);}
+.check-box.checked{background:var(--sage);border-color:var(--sage);color:white;font-size:12px;}
+
+.task-body{flex:1;min-width:0;}
+.task-title{font-size:15px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:3px;word-break:break-word;}
+.task-note{font-size:12px;color:var(--ink2);line-height:1.5;margin-bottom:5px;padding:8px 10px;background:var(--warm);border-radius:8px;border-left:3px solid var(--border);}
+.task-detail-extra{margin-bottom:6px;}
+.task-detail-row{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px;margin-bottom:2px;}
+.task-detail-row strong{color:var(--ink2);}
+.task-meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px;}
+.cat-pill{font-size:11px;padding:2px 8px;border-radius:12px;font-family:'DM Mono',monospace;font-weight:500;}
+.prio-badge{font-size:10px;padding:2px 7px;border-radius:12px;font-family:'DM Mono',monospace;font-weight:600;}
+.prio-high{background:#fde8e8;color:#c0392b;}
+.prio-mid{background:#fef9e7;color:#c9933d;}
+.prio-normal{background:var(--paper);color:var(--ink3);}
+.due-tag{font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);display:flex;align-items:center;gap:3px;}
+.due-tag.overdue{color:var(--rust)!important;font-weight:700;}
+.due-tag.today-due{color:var(--gold)!important;font-weight:700;}
+.prog-mini{display:flex;align-items:center;gap:5px;font-size:11px;font-family:'DM Mono',monospace;color:var(--ink3);}
+.prog-track{width:55px;height:4px;background:var(--paper);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;background:var(--sage);}
+
+/* SUBTASKS */
+.subtask-list{margin-top:8px;padding:8px 10px;border:1px dashed var(--border);border-radius:8px;background:var(--warm);display:flex;flex-direction:column;gap:5px;}
+.subtask-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);}
+.sub-check{width:16px;height:16px;border:1.5px solid var(--border);border-radius:4px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;transition:all .15s;}
+.sub-check.done{background:var(--sage);border-color:var(--sage);color:white;}
+.sub-check.done + span{text-decoration:line-through;color:var(--ink3);}
+
+.task-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.task-actions{display:flex;gap:4px;opacity:0;transition:opacity .2s;}
+.task-card:hover .task-actions{opacity:1;}
+.icon-btn{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:white;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;transition:all .15s;color:var(--ink2);}
+.icon-btn:hover{border-color:var(--rust);background:var(--warm);color:var(--rust);}
+.icon-btn.del:hover{border-color:#c0392b;background:#fdf2f2;color:#c0392b;}
+
+/* KANBAN-STYLE priority flag */
+.task-flag{
+  font-size:10px;font-family:'DM Mono',monospace;font-weight:700;
+  padding:2px 7px;border-radius:4px;
+  white-space:nowrap;
+}
+.flag-high{background:var(--rust);color:white;}
+.flag-mid{background:var(--gold);color:white;}
+.flag-normal{display:none;}
+
+/* cat bg */
+.cat-work-c{--card-cat:#3d6e8f;background:linear-gradient(135deg,#f0f5f9 0%,white 100%);}
+.cat-home-c{--card-cat:#5a7a5a;background:linear-gradient(135deg,#f3f7f3 0%,white 100%);}
+.cat-health-c{--card-cat:#c0622a;background:linear-gradient(135deg,#fdf6f3 0%,white 100%);}
+.cat-learn-c{--card-cat:#c9933d;background:linear-gradient(135deg,#fdf8f3 0%,white 100%);}
+.cat-social-c{--card-cat:#b85c6e;background:linear-gradient(135deg,#fdf3f5 0%,white 100%);}
+.cat-money-c{--card-cat:#6b5d52;background:linear-gradient(135deg,#f7f5f3 0%,white 100%);}
+.pill-work{background:#e8f0f5;color:#3d6e8f;}.pill-home{background:#edf3ed;color:#5a7a5a;}.pill-health{background:#fdf0eb;color:#c0622a;}.pill-learn{background:#fdf5eb;color:#c9933d;}.pill-social{background:#fdf0f3;color:#b85c6e;}.pill-money{background:#f5f3f1;color:#6b5d52;}
+
+/* ======== HABITS ======== */
+.habits-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.habit-card{background:white;border:1.5px solid var(--border);border-radius:14px;padding:16px;transition:all .2s;position:relative;}
+.habit-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+.habit-icon{font-size:26px;margin-bottom:7px;display:block;}
+.habit-name{font-size:13px;font-weight:600;margin-bottom:3px;}
+.habit-streak{font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);display:flex;align-items:center;gap:4px;}
+.streak-fire{color:var(--rust);}
+.habit-dots{display:flex;gap:4px;margin-top:10px;flex-wrap:wrap;}
+.h-dot{width:14px;height:14px;border-radius:50%;background:var(--paper);border:1.5px solid var(--border);cursor:pointer;transition:all .15s;position:relative;}
+.h-dot.done{background:var(--sage);border-color:var(--sage);}
+.h-dot.today-dot{border:2px solid var(--rust);}
+.h-dot.today-dot.done{background:var(--sage);border-color:var(--sage);}
+.habit-add-card{background:var(--warm);border:2px dashed var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);font-size:13px;gap:6px;transition:all .2s;min-height:120px;}
+.habit-add-card:hover{border-color:var(--rust);color:var(--rust);}
+
+/* ======== NOTES ======== */
+.notes-area{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.note-card{background:white;border:1.5px solid var(--border);border-radius:14px;padding:16px;min-height:130px;position:relative;transition:all .2s;}
+.note-card:hover{box-shadow:0 4px 16px var(--shadow);}
+.note-title-inp{width:100%;border:none;outline:none;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--ink);background:transparent;margin-bottom:6px;}
+.note-title-inp::placeholder{color:var(--ink3);}
+.note-textarea{width:100%;min-height:70px;border:none;outline:none;resize:none;font-family:'Noto Sans Lao',sans-serif;font-size:13px;color:var(--ink);background:transparent;line-height:1.6;}
+.note-footer{display:flex;justify-content:space-between;align-items:center;padding-top:8px;margin-top:8px;border-top:1px solid var(--border);}
+.note-date{font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace;}
+.note-del{font-size:11px;background:none;border:none;cursor:pointer;color:var(--ink3);transition:color .15s;font-family:'Noto Sans Lao',sans-serif;}
+.note-del:hover{color:#c0392b;}
+.note-add-card{background:var(--warm);border:2px dashed var(--border);border-radius:14px;min-height:130px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink3);font-size:13px;gap:6px;transition:all .2s;}
+.note-add-card:hover{border-color:var(--rust);color:var(--rust);}
+
+/* ======== MODAL ======== */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(45,38,32,0.5);backdrop-filter:blur(4px);z-index:500;align-items:center;justify-content:center;padding:16px;}
+.modal-bg.open{display:flex;}
+.modal{background:var(--cream);border:1.5px solid var(--border);border-radius:20px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;animation:mIn .25s ease;box-shadow:0 20px 60px rgba(45,38,32,0.25);}
+@keyframes mIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-hdr{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--cream);z-index:10;}
+.modal-hdr h3{font-family:'Playfair Display',serif;font-size:19px;}
+.modal-close{width:30px;height:30px;border-radius:8px;border:1.5px solid var(--border);background:white;cursor:pointer;font-size:14px;transition:all .15s;}
+.modal-close:hover{background:var(--rust);color:white;border-color:var(--rust);}
+.modal-body{padding:18px 22px;}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:var(--cream);}
+
+.fg{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fg label{font-size:11px;font-weight:600;color:var(--ink2);font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.8px;}
+.fg input,.fg textarea,.fg select{border:1.5px solid var(--border);border-radius:10px;padding:9px 12px;font-family:'Noto Sans Lao',sans-serif;font-size:14px;color:var(--ink);background:white;outline:none;transition:border-color .15s;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--rust);}
+.fg textarea{resize:vertical;min-height:70px;}
+.fg-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.btn-save{background:var(--ink);color:white;border:none;border-radius:10px;padding:10px 22px;font-family:'Noto Sans Lao',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;}
+.btn-save:hover{background:var(--rust);}
+.btn-cancel{background:white;color:var(--ink2);border:1.5px solid var(--border);border-radius:10px;padding:10px 18px;font-family:'Noto Sans Lao',sans-serif;font-size:14px;cursor:pointer;transition:all .2s;}
+.btn-cancel:hover{border-color:var(--ink2);}
+
+/* Detail tabs in modal */
+.modal-tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:12px;}
+.m-tab{padding:6px 14px;border-radius:8px;border:none;background:transparent;font-family:'Noto Sans Lao',sans-serif;font-size:13px;color:var(--ink3);cursor:pointer;transition:all .2s;}
+.m-tab.active{background:var(--ink);color:white;}
+.m-tab-pane{display:none;}
+.m-tab-pane.active{display:block;}
+
+/* ======== PROFILE MODAL ======== */
+.profile-avatar-big{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--rust),var(--gold));display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:white;margin:0 auto 16px;}
+
+/* ======== TOAST ======== */
+.toasts{position:fixed;bottom:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+.toast{background:var(--ink);color:white;padding:11px 16px;border-radius:12px;font-size:13px;display:flex;align-items:center;gap:8px;animation:tIn .3s ease;box-shadow:0 6px 20px rgba(45,38,32,0.3);max-width:280px;}
+.toast.success{background:var(--sage);}
+.toast.warning{background:var(--gold);}
+.toast.error{background:var(--red);}
+@keyframes tIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+
+/* ======== EMPTY ======== */
+.empty{text-align:center;padding:32px 20px;color:var(--ink3);}
+.empty-icon{font-size:36px;margin-bottom:8px;display:block;}
+.empty-txt{font-size:13px;font-style:italic;}
+
+/* ======== NOTIFICATION COUNTER in alarm ======== */
+.alarm-badge{display:inline-flex;align-items:center;gap:4px;background:var(--rust);color:white;font-size:11px;padding:2px 8px;border-radius:20px;font-family:'DM Mono',monospace;margin-left:6px;}
+
+/* ======== DASHBOARD stats ======== */
+.stat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:22px;}
+.stat-card{background:white;border:1.5px solid var(--border);border-radius:14px;padding:14px 16px;text-align:center;}
+.stat-card-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;line-height:1;display:block;margin-bottom:4px;}
+.stat-card-lbl{font-size:12px;color:var(--ink3);font-family:'DM Mono',monospace;}
+.stat-card-icon{font-size:20px;display:block;margin-bottom:6px;}
+
+/* ======== RESPONSIVE ======== */
+@media(max-width:640px){
+  .site-name{font-size:13px;}
+  .site-author{font-size:10px;}
+  .header{flex-direction:column;align-items:flex-start;gap:12px;}
+  .header-stats-row{justify-content:flex-start;}
+  .header-title{font-size:26px;}
+  .habits-grid{grid-template-columns:repeat(2,1fr);}
+  .notes-area{grid-template-columns:1fr;}
+  .input-detail{grid-template-columns:1fr;}
+  .fg-2col{grid-template-columns:1fr;}
+  .task-actions{opacity:1;}
+  .modal{border-radius:16px;}
+  .notif-drop{width:calc(100vw - 32px);right:-60px;}
+  .user-drop{width:200px;}
+  .stat-cards{grid-template-columns:repeat(2,1fr);}
+  .login-box{padding:28px 22px;}
+}
+
+/* KANBAN VIEW */
+.kanban-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow-x:auto;}
+.kanban-col{background:var(--paper);border-radius:14px;padding:14px;}
+.kanban-col-hdr{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.kanban-card{background:white;border:1.5px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px;font-size:13px;cursor:pointer;transition:all .2s;}
+.kanban-card:hover{box-shadow:0 4px 12px var(--shadow);transform:translateY(-1px);}
+.kanban-card-title{font-weight:600;margin-bottom:6px;line-height:1.4;}
+@media(max-width:700px){.kanban-board{grid-template-columns:1fr;}}
+
+/* Progress ring */
+.ring-wrap{width:60px;height:60px;flex-shrink:0;}
+svg.ring-svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--paper);stroke-width:5;}
+.ring-val{fill:none;stroke:var(--sage);stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .6s ease;}
+
+/* Password strength */
+.pw-strength{height:4px;border-radius:4px;margin-top:6px;transition:all .3s;background:var(--border);}
+.pw-strength.weak{background:#e74c3c;width:33%;}
+.pw-strength.medium{background:var(--gold);width:66%;}
+.pw-strength.strong{background:var(--sage);width:100%;}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-brand">
+      <div class="login-logo">📋</div>
+      <h1>ລະບົບຈັດການວຽກງານໃຫ້ລະອຽດ</h1>
+      <p>ສ້າງຂຶ້ນໂດຍ <strong>ອານົງ ວິໄລສີ</strong></p>
+      <small>ກະລຸນາເຂົ້າສູ່ລະບົບເພື່ອດຳເນີນການ</small>
+    </div>
+
+    <div id="login-err" class="login-err">❌ ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ</div>
+
+    <div class="login-field">
+      <label>ຊື່ຜູ້ໃຊ້</label>
+      <input type="text" id="li-user" placeholder="ໃສ່ຊື່ຜູ້ໃຊ້" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label>ລະຫັດຜ່ານ</label>
+      <div class="pw-wrap">
+        <input type="password" id="li-pw" placeholder="ໃສ່ລະຫັດຜ່ານ" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+        <button class="pw-toggle" onclick="togglePw('li-pw',this)" type="button">👁</button>
+      </div>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()"><span>🔐 ເຂົ້າສູ່ລະບົບ</span></button>
+
+    <div class="login-footer">
+      <span class="chpw-link" onclick="toggleChpwPanel()">🔑 ປ່ຽນລະຫັດຜ່ານ</span>
+    </div>
+
+    <div id="chpw-panel">
+      <div class="login-field">
+        <label>ຊື່ຜູ້ໃຊ້</label>
+        <input type="text" id="cp-user" placeholder="ໃສ່ຊື່ຜູ້ໃຊ້">
+      </div>
+      <div class="login-field">
+        <label>ລະຫັດເກົ່າ</label>
+        <div class="pw-wrap">
+          <input type="password" id="cp-old" placeholder="ລະຫັດຜ່ານປັດຈຸບັນ">
+          <button class="pw-toggle" onclick="togglePw('cp-old',this)" type="button">👁</button>
+        </div>
+      </div>
+      <div class="login-field">
+        <label>ລະຫັດໃໝ່</label>
+        <div class="pw-wrap">
+          <input type="password" id="cp-new" placeholder="ລະຫັດໃໝ່ (ຢ່າງໜ້ອຍ 6 ຕົວ)" oninput="checkPwStrength(this,'cp-strength')">
+          <button class="pw-toggle" onclick="togglePw('cp-new',this)" type="button">👁</button>
+        </div>
+        <div class="pw-strength" id="cp-strength"></div>
+      </div>
+      <div class="login-field">
+        <label>ຢືນຢັນລະຫັດໃໝ່</label>
+        <input type="password" id="cp-confirm" placeholder="ໃສ່ລະຫັດໃໝ່ອີກຄັ້ງ">
+      </div>
+      <div id="cp-err" class="login-err"></div>
+      <button class="login-btn" onclick="doChangePassword()" style="margin-top:4px"><span>✅ ປ່ຽນລະຫັດ</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SITE BAR ===== -->
+<div class="site-bar" id="site-bar" style="display:none">
+  <div class="site-bar-inner">
+    <div class="site-brand">
+      <div class="site-name">📋 ລະບົບຈັດການວຽກງານໃຫ້ລະອຽດ</div>
+      <div class="site-author">ສ້າງຂຶ້ນໂດຍ ອານົງ ວິໄລສີ</div>
+    </div>
+    <div class="site-bar-right" style="position:relative">
+      <!-- Notification bell -->
+      <div style="position:relative">
+        <div class="notif-bell" onclick="toggleNotifDrop()" id="notif-bell">
+          🔔
+          <span class="notif-badge hidden" id="notif-badge">0</span>
+        </div>
+        <div class="notif-drop" id="notif-drop">
+          <div class="notif-drop-hdr">
+            <h4>🔔 ການແຈ້ງເຕືອນ</h4>
+            <button class="notif-clear" onclick="clearAllNotifs()">ລ້າງໝົດ</button>
+          </div>
+          <div class="notif-list" id="notif-list">
+            <div class="notif-empty">ຍັງບໍ່ມີການແຈ້ງເຕືອນ</div>
+          </div>
+        </div>
+      </div>
+      <!-- User pill -->
+      <div style="position:relative">
+        <div class="user-pill" onclick="toggleUserDrop()" id="user-pill-btn">
+          <div class="user-avatar" id="bar-avatar">A</div>
+          <span class="user-name" id="bar-uname">anongvls</span>
+        </div>
+        <div class="user-drop" id="user-drop">
+          <div class="user-drop-hdr">
+            <div class="user-drop-avatar" id="drop-avatar">A</div>
+            <div class="user-drop-name" id="drop-uname">anongvls</div>
+            <div class="user-drop-role">ຜູ້ດູແລລະບົບ</div>
+          </div>
+          <button class="drop-btn" onclick="openProfileModal()">👤 ໂປຣໄຟລ໌ຂອງຂ້ອຍ</button>
+          <button class="drop-btn" onclick="openChpwModal()">🔑 ປ່ຽນລະຫັດຜ່ານ</button>
+          <div class="drop-divider"></div>
+          <button class="drop-btn danger" onclick="doLogout()">🚪 ອອກຈາກລະບົບ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MAIN APP ===== -->
+<div class="app" id="main-app" style="display:none">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="header-date" id="hdr-date"></div>
+      <div class="header-title">ໜ້າວຽກ <span>ຂອງຂ້ອຍ</span></div>
+      <div class="header-quote" id="hdr-quote"></div>
+    </div>
+    <div class="header-right">
+      <div class="header-stats-row">
+        <div class="hstat"><span class="hstat-num" id="hs-total" style="color:var(--sky)">0</span><span class="hstat-lbl">ທັງໝົດ</span></div>
+        <div class="hstat"><span class="hstat-num" id="hs-done" style="color:var(--sage)">0</span><span class="hstat-lbl">ສຳເລັດ</span></div>
+        <div class="hstat"><span class="hstat-num" id="hs-due" style="color:var(--rust)">0</span><span class="hstat-lbl">ດ່ວນ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY PROGRESS -->
+  <div class="day-progress">
+    <div style="font-size:13px;color:var(--ink2);white-space:nowrap;flex-shrink:0">ຄວາມຄືບໜ້າ</div>
+    <div style="flex:1;position:relative">
+      <div class="day-prog-track"><div class="day-prog-fill" id="day-fill" style="width:0%"></div></div>
+    </div>
+    <div class="day-prog-pct" id="day-pct">0%</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="view-tabs">
+    <button class="v-tab active" onclick="switchView('tasks',this)">📋 ວຽກ</button>
+    <button class="v-tab" onclick="switchView('kanban',this)">🗂 Kanban</button>
+    <button class="v-tab" onclick="switchView('habits',this)">🌿 ນິໄສ</button>
+    <button class="v-tab" onclick="switchView('notes',this)">📒 ບັນທຶກ</button>
+    <button class="v-tab" onclick="switchView('dashboard',this)">📊 ສະຫຼຸບ</button>
+  </div>
+
+  <!-- ===== VIEW: TASKS ===== -->
+  <div id="view-tasks">
+    <!-- INPUT -->
+    <div class="input-area">
+      <div class="input-top">
+        <textarea class="task-input" id="t-input" rows="1"
+          placeholder="ເພີ່ມວຽກໃໝ່... (Enter ເພື່ອບັນທຶກ)"
+          oninput="autoResize(this)" onkeydown="handleInputKey(event)"></textarea>
+        <button class="add-btn" onclick="addTask()">+ ເພີ່ມ</button>
+      </div>
+      <div style="margin-bottom:10px">
+        <button class="toggle-detail-btn" onclick="toggleDetailPanel()" id="detail-toggle-btn">
+          ▸ ເພີ່ມລາຍລະອຽດ
+        </button>
+      </div>
+      <div id="detail-panel" style="display:none">
+        <div class="input-detail">
+          <div class="detail-field">
+            <label>📅 ວັນທີ່ກຳໜົດ</label>
+            <input type="date" id="t-due">
+          </div>
+          <div class="detail-field">
+            <label>⏰ ເວລາ</label>
+            <input type="time" id="t-time" class="time-input">
+          </div>
+          <div class="detail-field">
+            <label>📍 ສະຖານທີ່</label>
+            <input type="text" id="t-location" placeholder="ຫ້ອງການ, ບ້ານ...">
+          </div>
+          <div class="detail-field">
+            <label>👤 ຜູ້ຮັບຜິດຊອບ</label>
+            <input type="text" id="t-assignee" placeholder="ຊື່ຜູ້ຮັບຜິດຊອບ">
+          </div>
+          <div class="detail-field detail-full">
+            <label>📝 ລາຍລະອຽດ / ໝາຍເຫດ</label>
+            <textarea id="t-note" placeholder="ອະທິບາຍລາຍລະອຽດຂອງວຽກ..." style="min-height:60px"></textarea>
+          </div>
+          <div class="detail-field">
+            <label>🏷 ແທັກ (ຄັ່ນດ້ວຍ ,)</label>
+            <input type="text" id="t-tags" placeholder="ດ່ວນ, ສຳຄັນ...">
+          </div>
+          <div class="detail-field">
+            <label>📊 ຄວາມຄືບໜ້າ %</label>
+            <input type="number" id="t-prog" min="0" max="100" value="0" placeholder="0">
+          </div>
+        </div>
+      </div>
+      <div class="input-meta">
+        <span class="meta-label">ໝວດ:</span>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="tag-btn cat-work sel" data-cat="work" onclick="selCat(this)">💼 ວຽກ</button>
+          <button class="tag-btn cat-home" data-cat="home" onclick="selCat(this)">🏠 ບ້ານ</button>
+          <button class="tag-btn cat-health" data-cat="health" onclick="selCat(this)">💪 ສຸຂະພາບ</button>
+          <button class="tag-btn cat-learn" data-cat="learn" onclick="selCat(this)">📚 ຮຽນ</button>
+          <button class="tag-btn cat-social" data-cat="social" onclick="selCat(this)">👥 ສັງຄົມ</button>
+          <button class="tag-btn cat-money" data-cat="money" onclick="selCat(this)">💰 ການເງິນ</button>
+        </div>
+        <div class="prio-row">
+          <span class="meta-label">ລະດັບ:</span>
+          <button class="prio-btn sel" data-prio="normal" onclick="selPrio(this)" title="ປົກກະຕິ">⚪</button>
+          <button class="prio-btn" data-prio="mid" onclick="selPrio(this)" title="ສຳຄັນ">🟡</button>
+          <button class="prio-btn" data-prio="high" onclick="selPrio(this)" title="ດ່ວນ">🔴</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar">
+      <button class="filter-chip active" data-f="all" onclick="setFilter(this)">ທັງໝົດ</button>
+      <button class="filter-chip" data-f="todo" onclick="setFilter(this)">ລໍຖ້າ</button>
+      <button class="filter-chip" data-f="done" onclick="setFilter(this)">ສຳເລັດ</button>
+      <button class="filter-chip" data-f="high" onclick="setFilter(this)">🔴 ດ່ວນ</button>
+      <button class="filter-chip" data-f="today" onclick="setFilter(this)">📅 ວັນນີ້</button>
+      <div class="search-mini">
+        <span>🔍</span>
+        <input type="text" placeholder="ຄົ້ນຫາ..." id="search-input" oninput="renderTasks()">
+      </div>
+    </div>
+
+    <!-- SECTIONS -->
+    <div class="section" id="sec-today">
+      <div class="section-head">
+        <div class="section-name">⚡ ວັນນີ້ · ດ່ວນ <span class="section-count" id="cnt-today">0</span></div>
+      </div>
+      <div class="task-list" id="list-today"></div>
+    </div>
+    <div class="section" id="sec-upcoming">
+      <div class="section-head">
+        <div class="section-name">📋 ວຽກທົ່ວໄປ <span class="section-count" id="cnt-upcoming">0</span></div>
+        <div class="section-actions">
+          <button class="sec-btn" onclick="sortTasks()">↕ ລຽງ</button>
+          <button class="sec-btn" onclick="clearDone()">🧹 ລ້າງທີ່ສຳເລັດ</button>
+        </div>
+      </div>
+      <div class="task-list" id="list-upcoming"></div>
+    </div>
+    <div class="section" id="sec-done" style="display:none">
+      <div class="section-head">
+        <div class="section-name">✅ ສຳເລັດ <span class="section-count" id="cnt-done">0</span></div>
+      </div>
+      <div class="task-list" id="list-done"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW: KANBAN ===== -->
+  <div id="view-kanban" style="display:none">
+    <div class="section-head" style="margin-bottom:16px">
+      <div class="section-name">🗂 ກະດານ Kanban</div>
+    </div>
+    <div class="kanban-board" id="kanban-board"></div>
+  </div>
+
+  <!-- ===== VIEW: HABITS ===== -->
+  <div id="view-habits" style="display:none">
+    <div class="section">
+      <div class="section-head">
+        <div class="section-name">🌿 ນິໄສປະຈຳວັນ</div>
+        <div class="section-actions">
+          <button class="sec-btn" onclick="openHabitModal()">+ ເພີ່ມນິໄສ</button>
+        </div>
+      </div>
+      <div class="habits-grid" id="habits-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW: NOTES ===== -->
+  <div id="view-notes" style="display:none">
+    <div class="section">
+      <div class="section-head">
+        <div class="section-name">📒 ບັນທຶກສ່ວນຕົວ</div>
+        <div class="section-actions">
+          <button class="sec-btn" onclick="addNote()">+ ໜ້າໃໝ່</button>
+        </div>
+      </div>
+      <div class="notes-area" id="notes-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW: DASHBOARD ===== -->
+  <div id="view-dashboard" style="display:none">
+    <div class="section-head" style="margin-bottom:16px">
+      <div class="section-name">📊 ສະຫຼຸບພາບລວມ</div>
+    </div>
+    <div class="stat-cards" id="dash-stats"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="dash-charts">
+      <div style="background:white;border:1.5px solid var(--border);border-radius:14px;padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">ວຽກຕາມໝວດ</div>
+        <div id="cat-bars"></div>
+      </div>
+      <div style="background:white;border:1.5px solid var(--border);border-radius:14px;padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:700;margin-bottom:12px">ວຽກດ່ວນທີ່ຍັງຄ້າງ</div>
+        <div id="urgent-list"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ===== TASK EDIT MODAL ===== -->
+<div class="modal-bg" id="task-modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3>✏️ ລາຍລະອຽດວຽກ</h3>
+      <button class="modal-close" onclick="closeTaskModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tabs">
+        <button class="m-tab active" onclick="switchMTab(this,'mt-basic')">📝 ຂໍ້ມູນຫຼັກ</button>
+        <button class="m-tab" onclick="switchMTab(this,'mt-detail')">📋 ລາຍລະອຽດ</button>
+        <button class="m-tab" onclick="switchMTab(this,'mt-subs')">☑️ ໜ້າທີ່ຍ່ອຍ</button>
+      </div>
+
+      <!-- TAB 1: Basic -->
+      <div class="m-tab-pane active" id="mt-basic">
+        <div class="fg"><label>ຊື່ວຽກ</label><input type="text" id="m-title" placeholder="ຊື່ວຽກ..."></div>
+        <div class="fg"><label>📝 ລາຍລະອຽດ / ໝາຍເຫດ</label><textarea id="m-note" placeholder="ອະທິບາຍລາຍລະອຽດ..."></textarea></div>
+        <div class="fg-2col">
+          <div class="fg"><label>ໝວດ</label>
+            <select id="m-cat">
+              <option value="work">💼 ວຽກ</option><option value="home">🏠 ບ້ານ</option>
+              <option value="health">💪 ສຸຂະພາບ</option><option value="learn">📚 ຮຽນ</option>
+              <option value="social">👥 ສັງຄົມ</option><option value="money">💰 ການເງິນ</option>
+            </select>
+          </div>
+          <div class="fg"><label>ຄວາມສຳຄັນ</label>
+            <select id="m-prio">
+              <option value="normal">⚪ ປົກກະຕິ</option>
+              <option value="mid">🟡 ສຳຄັນ</option>
+              <option value="high">🔴 ດ່ວນ</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg-2col">
+          <div class="fg"><label>📅 ວັນທີ່ກຳໜົດ</label><input type="date" id="m-due"></div>
+          <div class="fg"><label>⏰ ເວລາ</label><input type="time" id="m-time"></div>
+        </div>
+        <div class="fg">
+          <label>ຄວາມຄືບໜ້າ (<span id="m-prog-val">0</span>%)</label>
+          <input type="range" min="0" max="100" id="m-prog" style="accent-color:var(--sage)"
+            oninput="document.getElementById('m-prog-val').textContent=this.value">
+        </div>
+      </div>
+
+      <!-- TAB 2: Detail -->
+      <div class="m-tab-pane" id="mt-detail">
+        <div class="fg"><label>📍 ສະຖານທີ່</label><input type="text" id="m-location" placeholder="ຫ້ອງການ, ບ້ານ..."></div>
+        <div class="fg"><label>👤 ຜູ້ຮັບຜິດຊອບ</label><input type="text" id="m-assignee" placeholder="ຊື່ຜູ້ຮັບຜິດຊອບ"></div>
+        <div class="fg"><label>🏷 ແທັກ (ຄັ່ນດ້ວຍ ,)</label><input type="text" id="m-tags" placeholder="ດ່ວນ, ສຳຄັນ..."></div>
+        <div class="fg">
+          <label>⏱ ເວລາທີ່ໃຊ້ (ຊົ່ວໂມງ)</label>
+          <input type="number" id="m-hours" min="0" max="999" step="0.5" placeholder="0">
+        </div>
+        <div class="fg">
+          <label>💬 ຄຳເຫັນ / Update</label>
+          <textarea id="m-comment" placeholder="ບັນທຶກຄວາມຄືບໜ້າ ຫຼື ຄຳເຫັນ..."></textarea>
+        </div>
+        <div class="fg">
+          <label>📎 ລິ້ງ / ເອກະສານ</label>
+          <input type="url" id="m-link" placeholder="https://...">
+        </div>
+      </div>
+
+      <!-- TAB 3: Subtasks -->
+      <div class="m-tab-pane" id="mt-subs">
+        <div style="margin-bottom:12px;font-size:13px;color:var(--ink3)">ໃສ່ໜ້າທີ່ຍ່ອຍ ແຕ່ລະໜ້າທີ່ 1 ແຖວ</div>
+        <div id="subs-live-list" style="margin-bottom:10px;display:flex;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input type="text" id="sub-new-inp" class="fg" style="margin:0;flex:1;border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-family:'Noto Sans Lao',sans-serif;font-size:13px;outline:none;" placeholder="ໜ້າທີ່ຍ່ອຍໃໝ່..." onkeydown="if(event.key==='Enter'){event.preventDefault();addSubLive();}">
+          <button class="btn-save" onclick="addSubLive()" style="padding:8px 14px;font-size:13px">+ ເພີ່ມ</button>
+        </div>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);font-size:12px;color:var(--ink3)">
+          ຫຼື ໃສ່ທຸກໜ້າທີ່ (ແຕ່ລະແຖວ):
+          <textarea id="m-subs" placeholder="ໜ້າທີ່ 1&#10;ໜ້າທີ່ 2" style="margin-top:6px;width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:8px;padding:8px;font-family:'Noto Sans Lao',sans-serif;font-size:13px;resize:vertical;outline:none;"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeTaskModal()">ຍົກເລີກ</button>
+      <button class="btn-save" onclick="saveTaskEdit()">💾 ບັນທຶກ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HABIT MODAL ===== -->
+<div class="modal-bg" id="habit-modal">
+  <div class="modal">
+    <div class="modal-hdr"><h3>🌿 ເພີ່ມນິໄສ</h3><button class="modal-close" onclick="closeHabitModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="fg"><label>ຊື່ນິໄສ</label><input type="text" id="h-name" placeholder="ອອກກຳລັງກາຍ, ອ່ານໜັງສື..."></div>
+      <div class="fg"><label>ໄອຄອນ (Emoji)</label><input type="text" id="h-icon" placeholder="🏃 💧 📖 🧘" maxlength="4"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeHabitModal()">ຍົກເລີກ</button>
+      <button class="btn-save" onclick="saveHabit()">💾 ເພີ່ມ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PROFILE MODAL ===== -->
+<div class="modal-bg" id="profile-modal">
+  <div class="modal">
+    <div class="modal-hdr"><h3>👤 ໂປຣໄຟລ໌</h3><button class="modal-close" onclick="closeModal('profile-modal')">✕</button></div>
+    <div class="modal-body" style="text-align:center">
+      <div class="profile-avatar-big" id="profile-avatar-big">A</div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:4px" id="profile-name-disp">anongvls</div>
+      <div style="font-size:13px;color:var(--ink3);margin-bottom:20px">ຜູ້ດູແລລະບົບ</div>
+      <div style="text-align:left">
+        <div class="fg"><label>ຊື່ສະແດງ</label><input type="text" id="prof-display" placeholder="ຊື່ທີ່ຕ້ອງການສະແດງ"></div>
+        <div class="fg"><label>ອີເມວ</label><input type="email" id="prof-email" placeholder="email@example.com"></div>
+        <div class="fg"><label>ຄຳຂວັນສ່ວນຕົວ</label><input type="text" id="prof-motto" placeholder="ຄຳຂວັນ..."></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('profile-modal')">ຍົກເລີກ</button>
+      <button class="btn-save" onclick="saveProfile()">💾 ບັນທຶກ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CHANGE PW MODAL (in-app) ===== -->
+<div class="modal-bg" id="chpw-modal">
+  <div class="modal">
+    <div class="modal-hdr"><h3>🔑 ປ່ຽນລະຫັດຜ່ານ</h3><button class="modal-close" onclick="closeModal('chpw-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="fg"><label>ລະຫັດເກົ່າ</label>
+        <div class="pw-wrap"><input type="password" id="mp-old"><button class="pw-toggle" onclick="togglePw('mp-old',this)" type="button">👁</button></div>
+      </div>
+      <div class="fg"><label>ລະຫັດໃໝ່</label>
+        <div class="pw-wrap"><input type="password" id="mp-new" oninput="checkPwStrength(this,'mp-strength')"><button class="pw-toggle" onclick="togglePw('mp-new',this)" type="button">👁</button></div>
+        <div class="pw-strength" id="mp-strength"></div>
+      </div>
+      <div class="fg"><label>ຢືນຢັນລະຫັດ</label>
+        <input type="password" id="mp-confirm">
+      </div>
+      <div id="mp-err" class="login-err"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel" onclick="closeModal('chpw-modal')">ຍົກເລີກ</button>
+      <button class="btn-save" onclick="doChangePwInApp()">✅ ປ່ຽນລະຫັດ</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NOTIFICATION ALARM MODAL ===== -->
+<div class="modal-bg" id="alarm-modal">
+  <div class="modal" style="max-width:360px">
+    <div class="modal-hdr" style="background:linear-gradient(135deg,var(--rust),var(--rust2));color:white;border-radius:20px 20px 0 0;">
+      <h3 style="color:white">🔔 ການແຈ້ງເຕືອນ!</h3>
+      <button class="modal-close" onclick="closeModal('alarm-modal')" style="background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.3);color:white;">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:28px">
+      <div style="font-size:48px;margin-bottom:12px" id="alarm-icon">⏰</div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:8px" id="alarm-title">ຊື່ວຽກ</div>
+      <div style="font-size:13px;color:var(--ink3)" id="alarm-msg">ເຖິງເວລາສຳເລັດວຽກນີ້ແລ້ວ!</div>
+    </div>
+    <div class="modal-foot" style="justify-content:center">
+      <button class="btn-save" onclick="closeModal('alarm-modal')">ຮັບຊາບ ✓</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ============================================================
+// AUTH
+// ============================================================
+const DEFAULT_USERS = { anongvls: '2026youi' };
+let USERS = JSON.parse(localStorage.getItem('sys_users') || JSON.stringify(DEFAULT_USERS));
+let currentUser = localStorage.getItem('sys_session') || null;
+let profile = JSON.parse(localStorage.getItem('sys_profile_' + currentUser) || '{}');
+
+function hashish(s) {
+  // Simple non-crypto obfuscation for localStorage (not real crypto)
+  return btoa(encodeURIComponent(s)).split('').reverse().join('');
+}
+function dehashish(s) {
+  try { return decodeURIComponent(atob(s.split('').reverse().join(''))); } catch(e){ return ''; }
+}
+
+function saveUsers() {
+  localStorage.setItem('sys_users', JSON.stringify(USERS));
+}
+
+function doLogin() {
+  const u = document.getElementById('li-user').value.trim();
+  const p = document.getElementById('li-pw').value;
+  const err = document.getElementById('login-err');
+  if (!USERS[u] || USERS[u] !== p) {
+    err.classList.add('show');
+    document.getElementById('li-pw').value = '';
+    setTimeout(() => err.classList.remove('show'), 3000);
+    return;
+  }
+  err.classList.remove('show');
+  currentUser = u;
+  localStorage.setItem('sys_session', u);
+  profile = JSON.parse(localStorage.getItem('sys_profile_' + u) || '{}');
+  showApp();
+}
+
+function doLogout() {
+  if (!confirm('ຕ້ອງການອອກຈາກລະບົບ?')) return;
+  localStorage.removeItem('sys_session');
+  currentUser = null;
+  location.reload();
+}
+
+function toggleChpwPanel() {
+  const p = document.getElementById('chpw-panel');
+  p.classList.toggle('show');
+}
+
+function doChangePassword() {
+  const u = document.getElementById('cp-user').value.trim();
+  const old = document.getElementById('cp-old').value;
+  const nw = document.getElementById('cp-new').value;
+  const conf = document.getElementById('cp-confirm').value;
+  const err = document.getElementById('cp-err');
+
+  err.style.display='none';
+  if (!USERS[u] || USERS[u] !== old) { showErr(err,'❌ ຊື່ຜູ້ໃຊ້ ຫຼື ລະຫັດເກົ່າບໍ່ຖືກ'); return; }
+  if (nw.length < 6) { showErr(err,'❌ ລະຫັດໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວ'); return; }
+  if (nw !== conf) { showErr(err,'❌ ລະຫັດໃໝ່ບໍ່ຕົງກັນ'); return; }
+
+  USERS[u] = nw;
+  saveUsers();
+  document.getElementById('cp-old').value = '';
+  document.getElementById('cp-new').value = '';
+  document.getElementById('cp-confirm').value = '';
+  document.getElementById('chpw-panel').classList.remove('show');
+  document.getElementById('login-err').textContent = '✅ ປ່ຽນລະຫັດສຳເລັດ! ກະລຸນາ Login ໃໝ່';
+  document.getElementById('login-err').style.background = '#edfaf0';
+  document.getElementById('login-err').style.borderColor = '#a8d8b4';
+  document.getElementById('login-err').style.color = '#27ae60';
+  document.getElementById('login-err').classList.add('show');
+}
+
+function doChangePwInApp() {
+  const old = document.getElementById('mp-old').value;
+  const nw = document.getElementById('mp-new').value;
+  const conf = document.getElementById('mp-confirm').value;
+  const err = document.getElementById('mp-err');
+  err.style.display='none';
+  if (USERS[currentUser] !== old) { showErr(err,'❌ ລະຫັດເກົ່າບໍ່ຖືກ'); return; }
+  if (nw.length < 6) { showErr(err,'❌ ລະຫັດໃໝ່ຕ້ອງມີຢ່າງໜ້ອຍ 6 ຕົວ'); return; }
+  if (nw !== conf) { showErr(err,'❌ ລະຫັດໃໝ່ບໍ່ຕົງກັນ'); return; }
+  USERS[currentUser] = nw;
+  saveUsers();
+  closeModal('chpw-modal');
+  toast('ປ່ຽນລະຫັດສຳເລັດ 🔑','success');
+  document.getElementById('mp-old').value='';
+  document.getElementById('mp-new').value='';
+  document.getElementById('mp-confirm').value='';
+}
+
+function showErr(el, msg) {
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function checkPwStrength(inp, barId) {
+  const v = inp.value;
+  const bar = document.getElementById(barId);
+  if (!v) { bar.className = 'pw-strength'; return; }
+  if (v.length < 6) bar.className = 'pw-strength weak';
+  else if (v.length < 10 || !/[0-9]/.test(v) || !/[a-zA-Z]/.test(v)) bar.className = 'pw-strength medium';
+  else bar.className = 'pw-strength strong';
+}
+
+function togglePw(id, btn) {
+  const inp = document.getElementById(id);
+  if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+  else { inp.type = 'password'; btn.textContent = '👁'; }
+}
+
+// ============================================================
+// SHOW APP
+// ============================================================
+function showApp() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('site-bar').style.display = '';
+  document.getElementById('main-app').style.display = '';
+  // Update UI with user info
+  const initials = currentUser.slice(0,2).toUpperCase();
+  document.getElementById('bar-avatar').textContent = initials;
+  document.getElementById('bar-uname').textContent = profile.displayName || currentUser;
+  document.getElementById('drop-avatar').textContent = initials;
+  document.getElementById('drop-uname').textContent = profile.displayName || currentUser;
+  document.getElementById('profile-avatar-big').textContent = initials;
+  initHeader();
+  renderTasks();
+  checkAlarms();
+  setInterval(checkAlarms, 60000);
+  buildNotifications();
+  requestNotifPermission();
+}
+
+// ============================================================
+// STATE
+// ============================================================
+let tasks = JSON.parse(localStorage.getItem('my_tasks_v3') || '[]');
+let habits = JSON.parse(localStorage.getItem('my_habits_v3') || '[]');
+let notes = JSON.parse(localStorage.getItem('my_notes_v3') || '[]');
+let notifications = JSON.parse(localStorage.getItem('my_notifs') || '[]');
+let nextId = parseInt(localStorage.getItem('my_nextid_v3') || '1');
+let curFilter = 'all';
+let editId = null;
+let selCatVal = 'work';
+let selPrioVal = 'normal';
+let editSubsLive = [];
+let detailOpen = false;
+
+const TODAY = new Date().toISOString().slice(0,10);
+
+const CATS = {
+  work:{label:'ວຽກ',icon:'💼',cls:'cat-work-c',pill:'pill-work'},
+  home:{label:'ບ້ານ',icon:'🏠',cls:'cat-home-c',pill:'pill-home'},
+  health:{label:'ສຸຂະພາບ',icon:'💪',cls:'cat-health-c',pill:'pill-health'},
+  learn:{label:'ຮຽນ',icon:'📚',cls:'cat-learn-c',pill:'pill-learn'},
+  social:{label:'ສັງຄົມ',icon:'👥',cls:'cat-social-c',pill:'pill-social'},
+  money:{label:'ການເງິນ',icon:'💰',cls:'cat-money-c',pill:'pill-money'},
+};
+
+const PRIO_LBL = {normal:'ປົກກະຕິ',mid:'ສຳຄັນ',high:'ດ່ວນ'};
+const QUOTES = [
+  '"ວຽກທີ່ດີ ເລີ່ມຈາກການລົງມືເຮັດ"','"ຄ່ອຍໆ ທີລະກ້າວ ຈົນຮອດເປົ້າໝາຍ"',
+  '"ວັນນີ້ດີ ພຸ່ງມ້ຽນຈະດີກວ່ານີ້"','"ບໍ່ມີວຽກໃດໜ້ອຍ ຖ້າທຳດ້ວຍໃຈ"',
+  '"ຊຸກຍູ້ຕົນເອງ ທຸກໆວັນ"','"ສຳເລັດທີລະໜ້ອຍ ກ່ຽວໃຫ້ຊີວິດດີ"',
+];
+
+function save() {
+  localStorage.setItem('my_tasks_v3', JSON.stringify(tasks));
+  localStorage.setItem('my_nextid_v3', String(nextId));
+  localStorage.setItem('my_habits_v3', JSON.stringify(habits));
+  localStorage.setItem('my_notes_v3', JSON.stringify(notes));
+  localStorage.setItem('my_notifs', JSON.stringify(notifications));
+}
+
+// ============================================================
+// DEMO DATA
+// ============================================================
+if (tasks.length === 0) {
+  const demo = [
+    {title:'ຮ່ຳຮຽນ Vue.js ຈົບ Module 3',cat:'learn',prio:'high',due:TODAY,time:'14:00',done:false,prog:45,note:'ເນັ້ນ Composition API ແລະ Reactivity',location:'ບ້ານ',assignee:'ຕົນເອງ',tags:'ດ່ວນ,ຮຽນ',hours:2,comment:'ເຮັດໄດ້ Module 2 ແລ້ວ',link:'',subs:[{t:'ເບິ່ງ Video ບົດ 5',d:true},{t:'ເຮັດ Project ຝຶກຫັດ',d:false},{t:'ທົດສອບ Unit Test',d:false}]},
+    {title:'ໄປ Gym ຕອນແລງ',cat:'health',prio:'mid',due:TODAY,time:'18:30',done:false,prog:0,note:'',location:'Fitness Zone',assignee:'',tags:'ສຸຂະພາບ',hours:1.5,comment:'',link:'',subs:[]},
+    {title:'ສ້ຽງ Report ປະຈຳເດືອນ',cat:'work',prio:'high',due:'2026-05-10',time:'09:00',done:false,prog:70,note:'Format PDF ສົ່ງ CEO',location:'ຫ້ອງການ',assignee:'ອານົງ',tags:'ດ່ວນ,ລາຍງານ',hours:3,comment:'',link:'',subs:[]},
+    {title:'ໂທຫາພໍ່ແມ່',cat:'social',prio:'mid',due:TODAY,time:'',done:false,prog:0,note:'',location:'',assignee:'',tags:'',hours:0,comment:'',link:'',subs:[]},
+    {title:'ຂຽນ Diary ວັນນີ້',cat:'home',prio:'normal',due:'',time:'',done:false,prog:0,note:'',location:'',assignee:'',tags:'',hours:0,comment:'',link:'',subs:[]},
+    {title:'ຊ Vitamins ປ້ອງກັນ',cat:'money',prio:'normal',due:'',time:'',done:true,prog:100,note:'',location:'',assignee:'',tags:'',hours:0,comment:'',link:'',subs:[]},
+  ];
+  demo.forEach(t => { t.id = nextId++; tasks.push(t); });
+  save();
+}
+if (habits.length === 0) {
+  habits = [
+    {id:1,name:'ດື່ມນ້ຳ 8 ຈອກ',icon:'💧',log:{}},
+    {id:2,name:'ອ່ານໜັງສື 30 ນາທີ',icon:'📖',log:{}},
+    {id:3,name:'ອອກກຳລັງກາຍ',icon:'🏃',log:{}},
+    {id:4,name:'ນອນກ່ອນ 23:00',icon:'🌙',log:{}},
+  ];
+  save();
+}
+
+// ============================================================
+// PROFILE
+// ============================================================
+function openProfileModal() {
+  closeDrops();
+  document.getElementById('prof-display').value = profile.displayName || '';
+  document.getElementById('prof-email').value = profile.email || '';
+  document.getElementById('prof-motto').value = profile.motto || '';
+  document.getElementById('profile-modal').classList.add('open');
+}
+function saveProfile() {
+  profile.displayName = document.getElementById('prof-display').value.trim();
+  profile.email = document.getElementById('prof-email').value.trim();
+  profile.motto = document.getElementById('prof-motto').value.trim();
+  localStorage.setItem('sys_profile_' + currentUser, JSON.stringify(profile));
+  document.getElementById('bar-uname').textContent = profile.displayName || currentUser;
+  document.getElementById('drop-uname').textContent = profile.displayName || currentUser;
+  closeModal('profile-modal');
+  toast('ບັນທຶກໂປຣໄຟລ໌ແລ້ວ 👤','success');
+}
+function openChpwModal() { closeDrops(); document.getElementById('chpw-modal').classList.add('open'); }
+
+// ============================================================
+// NOTIFICATION SYSTEM
+// ============================================================
+function requestNotifPermission() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+  }
+}
+
+function addNotif(msg, type='info', taskId=null) {
+  notifications.unshift({ id:Date.now(), msg, type, taskId, time: new Date().toISOString(), read:false });
+  if (notifications.length > 50) notifications = notifications.slice(0,50);
+  save();
+  updateNotifBadge();
+  renderNotifList();
+}
+
+function updateNotifBadge() {
+  const unread = notifications.filter(n=>!n.read).length;
+  const badge = document.getElementById('notif-badge');
+  if (!badge) return;
+  if (unread > 0) {
+    badge.textContent = unread > 9 ? '9+' : unread;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+function renderNotifList() {
+  const list = document.getElementById('notif-list');
+  if (!list) return;
+  if (notifications.length === 0) {
+    list.innerHTML = '<div class="notif-empty">ຍັງບໍ່ມີການແຈ້ງເຕືອນ</div>';
+    return;
+  }
+  list.innerHTML = notifications.slice(0,20).map(n => {
+    const icons = {info:'ℹ️',success:'✅',warning:'⚠️',alarm:'🔔'};
+    const t = new Date(n.time);
+    const timeStr = `${t.getHours().toString().padStart(2,'0')}:${t.getMinutes().toString().padStart(2,'0')}`;
+    return `<div class="notif-item ${n.read?'':'unread'}">
+      <span class="notif-icon">${icons[n.type]||'📢'}</span>
+      <div class="notif-content">
+        <div class="notif-msg">${n.msg}</div>
+        <div class="notif-time">${timeStr} · ${n.time.slice(0,10)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function buildNotifications() {
+  // Check overdue tasks
+  const overdue = tasks.filter(t => !t.done && t.due && t.due < TODAY);
+  if (overdue.length) {
+    addNotif(`⚠️ ມີ ${overdue.length} ວຽກໝົດກຳໜົດແລ້ວ!`, 'warning');
+  }
+  const todayTasks = tasks.filter(t => !t.done && t.due === TODAY);
+  if (todayTasks.length) {
+    addNotif(`📅 ວັນນີ້ມີ ${todayTasks.length} ວຽກທີ່ຕ້ອງສຳເລັດ`, 'info');
+  }
+  updateNotifBadge();
+  renderNotifList();
+}
+
+function clearAllNotifs() {
+  notifications = [];
+  save();
+  updateNotifBadge();
+  renderNotifList();
+}
+
+function checkAlarms() {
+  const now = new Date();
+  const hm = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+  const dateStr = now.toISOString().slice(0,10);
+  tasks.forEach(t => {
+    if (!t.done && t.due === dateStr && t.time === hm) {
+      showAlarm(t);
+      addNotif(`🔔 ຮອດເວລາ: ${t.title}`, 'alarm', t.id);
+      // Browser notification
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('⏰ ການແຈ້ງເຕືອນວຽກ', { body: t.title, icon: '📋' });
+      }
+    }
+  });
+}
+
+function showAlarm(task) {
+  document.getElementById('alarm-icon').textContent = CATS[task.cat]?.icon || '⏰';
+  document.getElementById('alarm-title').textContent = task.title;
+  document.getElementById('alarm-msg').textContent = task.note || 'ເຖິງເວລາດຳເນີນການວຽກນີ້ແລ້ວ!';
+  document.getElementById('alarm-modal').classList.add('open');
+}
+
+function toggleNotifDrop() {
+  const drop = document.getElementById('notif-drop');
+  const open = drop.classList.contains('open');
+  closeDrops();
+  if (!open) {
+    drop.classList.add('open');
+    // Mark all as read
+    notifications.forEach(n=>n.read=true);
+    save();
+    updateNotifBadge();
+  }
+}
+
+function toggleUserDrop() {
+  const drop = document.getElementById('user-drop');
+  const open = drop.classList.contains('open');
+  closeDrops();
+  if (!open) drop.classList.add('open');
+}
+
+function closeDrops() {
+  document.getElementById('notif-drop')?.classList.remove('open');
+  document.getElementById('user-drop')?.classList.remove('open');
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('#notif-bell') && !e.target.closest('#notif-drop')) document.getElementById('notif-drop')?.classList.remove('open');
+  if (!e.target.closest('#user-pill-btn') && !e.target.closest('#user-drop')) document.getElementById('user-drop')?.classList.remove('open');
+});
+
+// ============================================================
+// HEADER
+// ============================================================
+function initHeader() {
+  const days = ['ອາທິດ','ຈັນ','ອັງຄານ','ພຸດ','ພະຫັດ','ສຸກ','ເສົາ'];
+  const months = ['ມັງກອນ','ກຸມພາ','ມີນາ','ເມສາ','ພຶດສະພາ','ມິຖຸນາ','ກໍລະກົດ','ສິງຫາ','ກັນຍາ','ຕຸລາ','ພະຈິກ','ທັນວາ'];
+  const now = new Date();
+  document.getElementById('hdr-date').textContent = `${days[now.getDay()]} · ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+  document.getElementById('hdr-quote').textContent = profile.motto || QUOTES[now.getDate() % QUOTES.length];
+}
+
+// ============================================================
+// INPUT
+// ============================================================
+function autoResize(el) { el.style.height='auto'; el.style.height=el.scrollHeight+'px'; }
+function handleInputKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addTask();} }
+function selCat(btn) { document.querySelectorAll('[data-cat]').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); selCatVal=btn.dataset.cat; }
+function selPrio(btn) { document.querySelectorAll('[data-prio]').forEach(b=>b.classList.remove('sel')); btn.classList.add('sel'); selPrioVal=btn.dataset.prio; }
+
+function toggleDetailPanel() {
+  detailOpen = !detailOpen;
+  document.getElementById('detail-panel').style.display = detailOpen ? '' : 'none';
+  document.getElementById('detail-toggle-btn').textContent = detailOpen ? '▾ ປິດລາຍລະອຽດ' : '▸ ເພີ່ມລາຍລະອຽດ';
+}
+
+// ============================================================
+// TASKS CRUD
+// ============================================================
+function addTask() {
+  const val = document.getElementById('t-input').value.trim();
+  if (!val) { toast('ໃສ່ຊື່ວຽກດ້ວຍ ✦'); return; }
+  const task = {
+    id: nextId++, title: val, cat: selCatVal, prio: selPrioVal,
+    due: document.getElementById('t-due').value,
+    time: document.getElementById('t-time').value,
+    done: false,
+    prog: parseInt(document.getElementById('t-prog').value) || 0,
+    note: document.getElementById('t-note').value.trim(),
+    location: document.getElementById('t-location').value.trim(),
+    assignee: document.getElementById('t-assignee').value.trim(),
+    tags: document.getElementById('t-tags').value.trim(),
+    hours: 0, comment: '', link: '', subs: [],
+    created: new Date().toISOString(),
+  };
+  tasks.unshift(task);
+  save();
+  // Reset
+  document.getElementById('t-input').value = '';
+  document.getElementById('t-input').style.height = 'auto';
+  document.getElementById('t-due').value = '';
+  document.getElementById('t-time').value = '';
+  document.getElementById('t-note').value = '';
+  document.getElementById('t-location').value = '';
+  document.getElementById('t-assignee').value = '';
+  document.getElementById('t-tags').value = '';
+  document.getElementById('t-prog').value = '0';
+  renderTasks();
+  toast('ເພີ່ມວຽກສຳເລັດ ✦', 'success');
+
+  // Notification if has time
+  if (task.due && task.time) {
+    addNotif(`⏰ ວຽກ "${task.title}" ຈະແຈ້ງເຕືອນ ${task.time} ວັນທີ ${task.due}`, 'info');
+  }
+}
+
+function toggleDone(id) {
+  const t = tasks.find(t=>t.id===id);
+  if (!t) return;
+  t.done = !t.done;
+  t.prog = t.done ? 100 : t.prog === 100 ? 0 : t.prog;
+  save();
+  renderTasks();
+  if (t.done) {
+    toast('ສຳເລັດ! ✅','success');
+    addNotif(`✅ ສຳເລັດວຽກ: ${t.title}`, 'success', t.id);
+  }
+}
+
+function delTask(id) {
+  if (!confirm('ຢືນຢັນລົບວຽກນີ້?')) return;
+  tasks = tasks.filter(t=>t.id!==id);
+  save(); renderTasks();
+  toast('ລົບວຽກສຳເລັດ');
+}
+
+function clearDone() {
+  const n = tasks.filter(t=>t.done).length;
+  if (!n) { toast('ຍັງບໍ່ມີວຽກສຳເລັດ'); return; }
+  if (!confirm(`ລ້າງ ${n} ວຽກທີ່ສຳເລັດ?`)) return;
+  tasks = tasks.filter(t=>!t.done);
+  save(); renderTasks(); toast('ລ້າງໝົດ ✦');
+}
+
+function sortTasks() {
+  tasks.sort((a,b) => {
+    const pp={high:0,mid:1,normal:2};
+    return pp[a.prio]-pp[b.prio] || (a.due||'z').localeCompare(b.due||'z');
+  });
+  save(); renderTasks(); toast('ຈັດລຽງລຳດັບໃໝ່');
+}
+
+function toggleSub(taskId, si) {
+  const t = tasks.find(t=>t.id===taskId);
+  t.subs[si].d = !t.subs[si].d;
+  const done = t.subs.filter(s=>s.d).length;
+  if (t.subs.length) t.prog = Math.round(done/t.subs.length*100);
+  if (t.prog===100) t.done = true;
+  save(); renderTasks();
+}
+
+// ============================================================
+// EDIT MODAL
+// ============================================================
+function openEdit(id) {
+  editId = id;
+  const t = tasks.find(t=>t.id===id);
+  document.getElementById('m-title').value = t.title;
+  document.getElementById('m-note').value = t.note || '';
+  document.getElementById('m-cat').value = t.cat;
+  document.getElementById('m-prio').value = t.prio;
+  document.getElementById('m-due').value = t.due || '';
+  document.getElementById('m-time').value = t.time || '';
+  document.getElementById('m-prog').value = t.prog;
+  document.getElementById('m-prog-val').textContent = t.prog;
+  document.getElementById('m-location').value = t.location || '';
+  document.getElementById('m-assignee').value = t.assignee || '';
+  document.getElementById('m-tags').value = t.tags || '';
+  document.getElementById('m-hours').value = t.hours || 0;
+  document.getElementById('m-comment').value = t.comment || '';
+  document.getElementById('m-link').value = t.link || '';
+  document.getElementById('m-subs').value = (t.subs||[]).map(s=>s.t).join('\n');
+  // Live subs
+  editSubsLive = JSON.parse(JSON.stringify(t.subs || []));
+  renderSubsLive();
+  // Reset modal tabs
+  document.querySelectorAll('.m-tab').forEach((b,i) => { b.classList.toggle('active',i===0); });
+  document.querySelectorAll('.m-tab-pane').forEach((p,i) => { p.classList.toggle('active',i===0); });
+  document.getElementById('task-modal').classList.add('open');
+}
+
+function renderSubsLive() {
+  const el = document.getElementById('subs-live-list');
+  if (!el) return;
+  el.innerHTML = editSubsLive.map((s,i) => `
+    <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:${s.d?'var(--warm)':'white'};border:1.5px solid var(--border);border-radius:8px;">
+      <div class="sub-check ${s.d?'done':''}" onclick="toggleSubLive(${i})" style="cursor:pointer;">${s.d?'✓':''}</div>
+      <span style="flex:1;font-size:13px;${s.d?'text-decoration:line-through;color:var(--ink3)':''}">${s.t}</span>
+      <button onclick="delSubLive(${i})" style="background:none;border:none;cursor:pointer;color:var(--ink3);font-size:12px;">✕</button>
+    </div>`).join('');
+}
+
+function toggleSubLive(i) { editSubsLive[i].d=!editSubsLive[i].d; renderSubsLive(); }
+function delSubLive(i) { editSubsLive.splice(i,1); renderSubsLive(); }
+function addSubLive() {
+  const inp = document.getElementById('sub-new-inp');
+  const val = inp.value.trim();
+  if (!val) return;
+  editSubsLive.push({t:val,d:false});
+  inp.value='';
+  renderSubsLive();
+}
+
+function switchMTab(btn, paneId) {
+  document.querySelectorAll('.m-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.m-tab-pane').forEach(p=>p.classList.remove('active'));
+  document.getElementById(paneId).classList.add('active');
+}
+
+function closeTaskModal() { document.getElementById('task-modal').classList.remove('open'); }
+
+function saveTaskEdit() {
+  const t = tasks.find(t=>t.id===editId);
+  // Merge textarea subs + live subs
+  const txtSubs = document.getElementById('m-subs').value.trim().split('\n').filter(Boolean);
+  const allSubs = [...editSubsLive];
+  txtSubs.forEach(txt => { if (!allSubs.find(s=>s.t===txt)) allSubs.push({t:txt,d:false}); });
+  t.title = document.getElementById('m-title').value.trim() || t.title;
+  t.note = document.getElementById('m-note').value.trim();
+  t.cat = document.getElementById('m-cat').value;
+  t.prio = document.getElementById('m-prio').value;
+  t.due = document.getElementById('m-due').value;
+  t.time = document.getElementById('m-time').value;
+  t.prog = parseInt(document.getElementById('m-prog').value);
+  t.location = document.getElementById('m-location').value.trim();
+  t.assignee = document.getElementById('m-assignee').value.trim();
+  t.tags = document.getElementById('m-tags').value.trim();
+  t.hours = parseFloat(document.getElementById('m-hours').value) || 0;
+  t.comment = document.getElementById('m-comment').value.trim();
+  t.link = document.getElementById('m-link').value.trim();
+  t.subs = allSubs;
+  if (t.prog===100) t.done=true;
+  save(); closeTaskModal(); renderTasks();
+  toast('ອັບເດດສຳເລັດ ✦','success');
+  if (t.due && t.time) addNotif(`⏰ ອັບເດດການແຈ້ງເຕືອນ: ${t.title} @ ${t.time}`, 'info');
+}
+
+// ============================================================
+// FILTER & RENDER
+// ============================================================
+function setFilter(btn) {
+  document.querySelectorAll('.filter-chip').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  curFilter = btn.dataset.f;
+  renderTasks();
+}
+
+function renderTasks() {
+  const search = (document.getElementById('search-input')||{}).value?.toLowerCase()||'';
+  let filtered = tasks.filter(t => {
+    if (search && !t.title.toLowerCase().includes(search) && !(t.note||'').toLowerCase().includes(search)) return false;
+    if (curFilter==='done') return t.done;
+    if (curFilter==='todo') return !t.done;
+    if (curFilter==='high') return t.prio==='high'&&!t.done;
+    if (curFilter==='today') return t.due===TODAY;
+    return true;
+  });
+
+  const todayUrgent = filtered.filter(t=>!t.done&&(t.due===TODAY||t.prio==='high'));
+  const normal = filtered.filter(t=>!t.done&&!(t.due===TODAY||t.prio==='high'));
+  const done = filtered.filter(t=>t.done);
+
+  document.getElementById('cnt-today').textContent = todayUrgent.length;
+  document.getElementById('cnt-upcoming').textContent = normal.length;
+  document.getElementById('cnt-done').textContent = done.length;
+
+  document.getElementById('list-today').innerHTML = todayUrgent.length
+    ? todayUrgent.map(taskCard).join('')
+    : `<div class="empty"><span class="empty-icon">🎉</span><div class="empty-txt">ບໍ່ມີວຽກດ່ວນ</div></div>`;
+  document.getElementById('list-upcoming').innerHTML = normal.length
+    ? normal.map(taskCard).join('')
+    : `<div class="empty"><span class="empty-icon">✨</span><div class="empty-txt">ຍັງບໍ່ມີວຽກ</div></div>`;
+  document.getElementById('list-done').innerHTML = done.map(taskCard).join('');
+  document.getElementById('sec-done').style.display = done.length || curFilter==='done' ? '' : 'none';
+
+  const allDone = tasks.filter(t=>t.done);
+  const dueToday = tasks.filter(t=>!t.done&&(t.due===TODAY||t.prio==='high'));
+  document.getElementById('hs-total').textContent = tasks.length;
+  document.getElementById('hs-done').textContent = allDone.length;
+  document.getElementById('hs-due').textContent = dueToday.length;
+
+  const pct = tasks.length ? Math.round(allDone.length/tasks.length*100) : 0;
+  document.getElementById('day-fill').style.width = pct+'%';
+  document.getElementById('day-pct').textContent = pct+'%';
+}
+
+function taskCard(t) {
+  const cat = CATS[t.cat]||CATS.work;
+  const overdue = t.due && t.due < TODAY && !t.done;
+  const isToday = t.due === TODAY;
+  const dueCls = overdue?'due-tag overdue':isToday?'due-tag today-due':'due-tag';
+  const dueIcon = overdue?'⚠️':'📅';
+
+  const prioCls = t.prio==='high'?'prio-high':t.prio==='mid'?'prio-mid':'prio-normal';
+  const prioLbl = PRIO_LBL[t.prio];
+
+  // Extra details
+  let extraHtml = '';
+  if (t.location||t.assignee||t.tags||t.time) {
+    extraHtml = `<div class="task-detail-extra">`;
+    if (t.time && t.due) extraHtml += `<div class="task-detail-row">⏰ <strong>${t.time}</strong></div>`;
+    if (t.location) extraHtml += `<div class="task-detail-row">📍 <strong>${t.location}</strong></div>`;
+    if (t.assignee) extraHtml += `<div class="task-detail-row">👤 ${t.assignee}</div>`;
+    if (t.tags) {
+      const tagPills = t.tags.split(',').map(tg=>`<span style="background:var(--paper);padding:1px 6px;border-radius:10px;font-size:10px;color:var(--ink3);">#${tg.trim()}</span>`).join('');
+      extraHtml += `<div class="task-detail-row" style="flex-wrap:wrap;gap:4px;">${tagPills}</div>`;
+    }
+    extraHtml += `</div>`;
+  }
+
+  const subsHtml = (t.subs&&t.subs.length) ? `
+    <div class="subtask-list">
+      ${t.subs.map((s,i)=>`
+        <div class="subtask-row">
+          <div class="sub-check ${s.d?'done':''}" onclick="toggleSub(${t.id},${i})">${s.d?'✓':''}</div>
+          <span>${s.t}</span>
+        </div>`).join('')}
+    </div>` : '';
+
+  const progressHtml = t.prog > 0 ? `
+    <div class="prog-mini">
+      <div class="prog-track"><div class="prog-fill" style="width:${t.prog}%"></div></div>
+      <span>${t.prog}%</span>
+    </div>` : '';
+
+  return `
+    <div class="task-card ${cat.cls} ${t.done?'done-card':''}">
+      <div class="check-box ${t.done?'checked':''}" onclick="toggleDone(${t.id})">${t.done?'✓':''}</div>
+      <div class="task-body">
+        <div class="task-title">${t.title}</div>
+        ${t.note?`<div class="task-note">${t.note}</div>`:''}
+        ${extraHtml}
+        <div class="task-meta">
+          <span class="cat-pill ${cat.pill}">${cat.icon} ${cat.label}</span>
+          <span class="prio-badge ${prioCls}">${prioLbl}</span>
+          ${t.due?`<div class="${dueCls}">${dueIcon} ${fmt(t.due)}</div>`:''}
+          ${progressHtml}
+        </div>
+        ${subsHtml}
+        ${t.link?`<div style="margin-top:6px"><a href="${t.link}" target="_blank" style="font-size:11px;color:var(--sky);text-decoration:none;">🔗 ${t.link.slice(0,40)}...</a></div>`:''}
+      </div>
+      <div class="task-right">
+        <div class="task-actions">
+          <button class="icon-btn" onclick="openEdit(${t.id})" title="ລາຍລະອຽດ">✏️</button>
+          <button class="icon-btn del" onclick="delTask(${t.id})" title="ລົບ">🗑</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function fmt(d) {
+  if (!d) return '';
+  const [y,m,day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+// ============================================================
+// KANBAN
+// ============================================================
+function renderKanban() {
+  const cols = [
+    {label:'🔴 ດ່ວນ/ຄ້າງ', tasks: tasks.filter(t=>!t.done&&t.prio==='high')},
+    {label:'🟡 ກຳລັງດຳເນີນ', tasks: tasks.filter(t=>!t.done&&t.prio!=='high'&&t.prog>0)},
+    {label:'✅ ສຳເລັດ', tasks: tasks.filter(t=>t.done)},
+  ];
+  document.getElementById('kanban-board').innerHTML = cols.map(col=>`
+    <div class="kanban-col">
+      <div class="kanban-col-hdr">${col.label} <span class="section-count">${col.tasks.length}</span></div>
+      ${col.tasks.length ? col.tasks.map(t=>`
+        <div class="kanban-card" onclick="openEdit(${t.id})">
+          <div class="kanban-card-title">${t.title}</div>
+          <div class="task-meta">
+            <span class="cat-pill ${CATS[t.cat||'work'].pill}" style="font-size:10px">${CATS[t.cat||'work'].icon} ${CATS[t.cat||'work'].label}</span>
+            ${t.due?`<span style="font-size:10px;color:var(--ink3);font-family:'DM Mono',monospace">📅 ${fmt(t.due)}</span>`:''}
+          </div>
+          ${t.prog>0?`<div class="prog-mini" style="margin-top:6px"><div class="prog-track" style="width:100%"><div class="prog-fill" style="width:${t.prog}%"></div></div>${t.prog}%</div>`:''}
+        </div>`).join('') : `<div class="empty" style="padding:20px"><span class="empty-icon" style="font-size:24px">📭</span></div>`}
+    </div>`).join('');
+}
+
+// ============================================================
+// HABITS
+// ============================================================
+function renderHabits() {
+  const html = habits.map(h => {
+    const dots = [];
+    for (let i=6; i>=0; i--) {
+      const d = new Date(); d.setDate(d.getDate()-i);
+      const key = d.toISOString().slice(0,10);
+      const isToday = key===TODAY;
+      const done = h.log[key];
+      dots.push(`<div class="h-dot ${done?'done':''} ${isToday?'today-dot':''}" onclick="toggleHabit(${h.id},'${key}')" title="${key}"></div>`);
+    }
+    let streak=0;
+    for (let i=0;i<30;i++) {
+      const d=new Date();d.setDate(d.getDate()-i);
+      const key=d.toISOString().slice(0,10);
+      if(h.log[key])streak++;else break;
+    }
+    return `<div class="habit-card">
+      <span class="habit-icon">${h.icon||'⭐'}</span>
+      <div class="habit-name">${h.name}</div>
+      <div class="habit-streak"><span class="streak-fire">🔥</span>${streak} ວັນຕິດຕໍ່</div>
+      <div class="habit-dots">${dots.join('')}</div>
+      <div style="margin-top:8px"><button class="sub-add-btn" onclick="delHabit(${h.id})" style="font-size:11px;color:var(--ink3)">🗑 ລົບ</button></div>
+    </div>`;
+  }).join('');
+  document.getElementById('habits-grid').innerHTML = html + `<div class="habit-add-card" onclick="openHabitModal()"><span style="font-size:22px">+</span> ເພີ່ມນິໄສ</div>`;
+}
+
+function toggleHabit(id, date) { const h=habits.find(h=>h.id===id); h.log[date]=!h.log[date]; save(); renderHabits(); }
+function openHabitModal() { document.getElementById('habit-modal').classList.add('open'); }
+function closeHabitModal() { document.getElementById('habit-modal').classList.remove('open'); }
+function saveHabit() {
+  const name = document.getElementById('h-name').value.trim();
+  if (!name) { toast('ໃສ່ຊື່ນິໄສ'); return; }
+  habits.push({id:Date.now(),name,icon:document.getElementById('h-icon').value.trim()||'⭐',log:{}});
+  save(); closeHabitModal(); renderHabits();
+  toast('ເພີ່ມນິໄສ 🌿','success');
+  document.getElementById('h-name').value='';
+  document.getElementById('h-icon').value='';
+}
+function delHabit(id) {
+  if (!confirm('ລົບນິໄສນີ້?')) return;
+  habits=habits.filter(h=>h.id!==id); save(); renderHabits();
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function renderNotes() {
+  const html = notes.map(n => `
+    <div class="note-card">
+      <input class="note-title-inp" placeholder="ຫົວຂໍ້..." value="${(n.title||'').replace(/"/g,'&quot;')}"
+        onblur="saveNoteField(${n.id},'title',this.value)">
+      <textarea class="note-textarea" placeholder="ຂຽນບັນທຶກ..."
+        onblur="saveNoteField(${n.id},'content',this.value)">${n.content||''}</textarea>
+      <div class="note-footer">
+        <span class="note-date">${fmt(n.created)}</span>
+        <button class="note-del" onclick="delNote(${n.id})">🗑 ລົບ</button>
+      </div>
+    </div>`).join('');
+  document.getElementById('notes-grid').innerHTML = html + `<div class="note-add-card" onclick="addNote()"><span style="font-size:22px">+</span> ໜ້າໃໝ່</div>`;
+}
+
+function addNote() {
+  notes.unshift({id:Date.now(),title:'',content:'',created:TODAY});
+  save(); renderNotes();
+}
+function saveNoteField(id, field, val) {
+  const n=notes.find(n=>n.id===id);
+  if(n){n[field]=val;save();}
+}
+function delNote(id) {
+  notes=notes.filter(n=>n.id!==id); save(); renderNotes(); toast('ລົບບັນທຶກ');
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  const total = tasks.length;
+  const done = tasks.filter(t=>t.done).length;
+  const todo = total - done;
+  const overdue = tasks.filter(t=>!t.done&&t.due&&t.due<TODAY).length;
+  const highPrio = tasks.filter(t=>!t.done&&t.prio==='high').length;
+
+  document.getElementById('dash-stats').innerHTML = [
+    {icon:'📋',num:total,lbl:'ທັງໝົດ',color:'var(--sky)'},
+    {icon:'✅',num:done,lbl:'ສຳເລັດ',color:'var(--sage)'},
+    {icon:'⏳',num:todo,lbl:'ຍັງຄ້າງ',color:'var(--gold)'},
+    {icon:'⚠️',num:overdue,lbl:'ໝົດກຳໜົດ',color:'var(--rust)'},
+    {icon:'🔴',num:highPrio,lbl:'ດ່ວນ',color:'#c0392b'},
+  ].map(s=>`
+    <div class="stat-card">
+      <span class="stat-card-icon">${s.icon}</span>
+      <span class="stat-card-num" style="color:${s.color}">${s.num}</span>
+      <div class="stat-card-lbl">${s.lbl}</div>
+    </div>`).join('');
+
+  // Cat bars
+  const catCounts = {};
+  Object.keys(CATS).forEach(c=>{catCounts[c]={total:0,done:0};});
+  tasks.forEach(t=>{if(catCounts[t.cat]){catCounts[t.cat].total++;if(t.done)catCounts[t.cat].done++;}});
+  const maxCount = Math.max(...Object.values(catCounts).map(c=>c.total),1);
+  document.getElementById('cat-bars').innerHTML = Object.entries(catCounts).map(([key,val])=>{
+    const cat=CATS[key];
+    const pct = Math.round(val.total/maxCount*100);
+    return `<div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span>${cat.icon} ${cat.label}</span>
+        <span style="color:var(--ink3)">${val.done}/${val.total}</span>
+      </div>
+      <div style="height:8px;background:var(--paper);border-radius:8px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:var(--sage);border-radius:8px;transition:width .5s"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Urgent list
+  const urgent = tasks.filter(t=>!t.done&&t.prio==='high').slice(0,5);
+  document.getElementById('urgent-list').innerHTML = urgent.length
+    ? urgent.map(t=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)">
+        <span>${CATS[t.cat]?.icon||'📋'}</span>
+        <div style="flex:1;font-size:13px;font-weight:500">${t.title}</div>
+        ${t.due?`<span style="font-size:11px;color:var(--rust);font-family:'DM Mono',monospace">${fmt(t.due)}</span>`:''}
+      </div>`).join('')
+    : '<div class="empty" style="padding:16px"><span class="empty-icon" style="font-size:24px">🎉</span><div class="empty-txt">ໄໝ່ດ່ວນ</div></div>';
+}
+
+// ============================================================
+// VIEWS
+// ============================================================
+function switchView(v, btn) {
+  document.querySelectorAll('.v-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const views = ['tasks','kanban','habits','notes','dashboard'];
+  views.forEach(name => {
+    const el = document.getElementById('view-'+name);
+    if (el) el.style.display = name===v?'':'none';
+  });
+  if (v==='habits') renderHabits();
+  if (v==='notes') renderNotes();
+  if (v==='kanban') renderKanban();
+  if (v==='dashboard') renderDashboard();
+}
+
+// ============================================================
+// MODAL UTILS
+// ============================================================
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(el=>{
+  el.addEventListener('click',e=>{if(e.target===el)el.classList.remove('open');});
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg, type='') {
+  const el = document.createElement('div');
+  el.className = 'toast' + (type?' '+type:'');
+  el.innerHTML = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+
+// ============================================================
+// AUTO CHECK SESSION
+// ============================================================
+if (currentUser && USERS[currentUser]) {
+  showApp();
+} else {
+  // Show login
+  localStorage.removeItem('sys_session');
+}
+</script>
+</body>
+</html>
